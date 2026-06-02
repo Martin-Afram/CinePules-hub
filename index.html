@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePulse - Premium Movie Experience</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="tailwind.config.js"></script>
+    
+    <script src="app.js" defer></script>
+</head>
+<body class="font-sans antialiased overflow-x-hidden bg-[#05070A] text-white flex flex-col min-h-screen">
+
+    <header class="w-full bg-[#05070A]/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-950">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" data-page="home">
+                <span class="tracking-widest text-2xl font-bold text-white">IMAGIX</span>
+                <span class="text-xs text-gray-400 tracking-widest block uppercase border-l border-gray-600 pl-2">Cinema</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <button data-nav="home" class="nav-link text-brandRed font-semibold transition pb-1 border-b-2 border-brandRed">Home</button>
+                <button data-nav="schedule" class="nav-link text-gray-400 hover:text-white transition pb-1 border-b-2 border-transparent">Schedule</button>
+                <button data-nav="movies" class="nav-link text-gray-400 hover:text-white transition pb-1 border-b-2 border-transparent">Movies</button>
+                <button data-nav="news" class="nav-link text-gray-400 hover:text-white transition pb-1 border-b-2 border-transparent">News</button>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <button class="text-gray-300 hover:text-white text-lg"><i class="fas fa-search"></i></button>
+                <button class="bg-brandRed text-white px-5 py-1.5 rounded-sm text-sm font-semibold tracking-wide hover:bg-red-700 transition">Sign In</button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app-view-router" class="flex-grow">
+        
+        <div id="view-home" class="view-content block">
+            <div class="relative h-[70vh] md:h-[85vh] w-full bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(5,7,10,0.1), rgba(5,7,10,1)), url('home-bg.jpg');">
+                <div class="max-w-7xl mx-auto px-6 h-full flex flex-col justify-center relative">
+                    <span class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2">NOW SHOWING</span>
+                    <h1 class="text-5xl md:text-8xl font-extrabold tracking-tight mb-4 max-w-2xl uppercase">VENOM</h1>
+                    <div class="flex items-center space-x-4 mb-8 text-xs text-gray-400">
+                        <button class="bg-brandRed text-white px-6 py-3 font-bold tracking-wider hover:bg-red-700 transition uppercase text-xs">Book Now</button>
+                        <div>
+                            <p class="text-white font-semibold">JANUARY 29, 2026</p>
+                            <p class="text-gray-500 text-[10px]">IMAX 3D</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 py-12 space-y-24">
+                <section>
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-gray-900 pb-4 space-y-4 md:space-y-0">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-1.5 h-1.5 bg-brandRed rounded-full"></span>
+                            <h2 class="text-sm font-bold tracking-widest uppercase text-gray-200">Opening This Week</h2>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10" id="movies-container"></div>
+                </section>
+
+                <section>
+                    <div class="flex items-center space-x-3 mb-8 border-b border-gray-900 pb-4">
+                        <span class="w-1.5 h-1.5 bg-brandRed rounded-full"></span>
+                        <h2 class="text-sm font-bold tracking-widest uppercase text-gray-200">Coming Soon</h2>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10" id="coming-soon-container"></div>
+                </section>
+            </div>
+        </div>
+
+        <div id="view-schedule" class="view-content hidden max-w-7xl mx-auto px-6 py-12">
+            <h2 class="text-3xl font-bold tracking-tight mb-2">CINEMA SCHEDULE</h2>
+            <p class="text-gray-400 text-sm mb-8">Daily showtimes and screen allocations.</p>
+            <div id="schedule-target" class="grid grid-cols-1 gap-4"></div>
+        </div>
+
+        <div id="view-movies" class="view-content hidden max-w-7xl mx-auto px-6 py-12">
+            <h2 class="text-3xl font-bold tracking-tight mb-2">EXPLORE ALL MOVIES</h2>
+            <p class="text-gray-400 text-sm mb-8">Browse our full index filterable by genre and layout specifications.</p>
+            <div id="all-movies-target" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6"></div>
+        </div>
+
+        <div id="view-news" class="view-content hidden max-w-7xl mx-auto px-6 py-12">
+            <h2 class="text-3xl font-bold tracking-tight mb-2">LATEST CINEMATIC NEWS</h2>
+            <p class="text-gray-400 text-sm mb-8">Exclusive developer commentary, event journals, and media updates.</p>
+            <div id="news-target" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-gray-900 bg-darkBg mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col items-center space-y-6">
+            <div class="flex items-center space-x-2">
+                <span class="tracking-widest text-2xl font-bold text-white">Cine</span>
+                <span class="text-xs text-gray-400 tracking-widest block uppercase border-l border-gray-600 pl-2">Pulse</span>
+            </div>
+            <div class="flex space-x-8 text-xs font-medium tracking-wide text-gray-400">
+                <button data-nav="home" class="nav-link hover:text-white transition">Home</button>
+                <button data-nav="schedule" class="nav-link hover:text-white transition">Schedule</button>
+                <button data-nav="movies" class="nav-link hover:text-white transition">Movies</button>
+                <button data-nav="news" class="nav-link hover:text-white transition">News</button>
+            </div>
+            <p class="text-[11px] text-gray-600 tracking-wider">&copy; CinePulse all right reserved</p>
+        </div>
+    </footer>
+
+</body>
+</html>
