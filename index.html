@@ -1,116 +1,580 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CinePulse - Premium Movie Experience</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <script src="tailwind.config.js"></script>
-    
-    <script src="app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinePulse - Premium Movie Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            display: ["Outfit", "Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          colors: {
+            ink: "#07080d",
+            panel: "#11131c",
+            ember: "#f04438",
+            gold: "#f6c768",
+            mint: "#75e6b4",
+            sky: "#73b8ff"
+          },
+          boxShadow: {
+            glow: "0 24px 80px rgba(240, 68, 56, .18)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(240, 68, 56, .16), transparent 32rem),
+        radial-gradient(circle at 85% 15%, rgba(115, 184, 255, .12), transparent 30rem),
+        #07080d;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .poster-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.18), transparent 55%);
+      transform: translateX(-120%);
+      transition: transform .7s ease;
+    }
+    .poster-sheen:hover::after { transform: translateX(120%); }
+  </style>
 </head>
-<body class="font-sans antialiased overflow-x-hidden bg-[#05070A] text-white flex flex-col min-h-screen">
+<body class="min-h-screen overflow-x-hidden bg-ink text-white antialiased">
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-ink/82 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#home" class="flex items-center gap-3" aria-label="CinePulse home">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-ember text-lg font-black text-white shadow-glow">CP</span>
+        <span class="leading-none">
+          <span class="block font-display text-xl font-extrabold tracking-wide">CinePulse</span>
+          <span class="block text-[10px] font-bold uppercase tracking-[.28em] text-white/45">Premium Films</span>
+        </span>
+      </a>
 
-    <header class="w-full bg-[#05070A]/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-950">
-        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-2 cursor-pointer" data-page="home">
-                <span class="tracking-widest text-2xl font-bold text-white">IMAGIX</span>
-                <span class="text-xs text-gray-400 tracking-widest block uppercase border-l border-gray-600 pl-2">Cinema</span>
-            </div>
-            
-            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
-                <button data-nav="home" class="nav-link text-brandRed font-semibold transition pb-1 border-b-2 border-brandRed">Home</button>
-                <button data-nav="schedule" class="nav-link text-gray-400 hover:text-white transition pb-1 border-b-2 border-transparent">Schedule</button>
-                <button data-nav="movies" class="nav-link text-gray-400 hover:text-white transition pb-1 border-b-2 border-transparent">Movies</button>
-                <button data-nav="news" class="nav-link text-gray-400 hover:text-white transition pb-1 border-b-2 border-transparent">News</button>
-            </div>
-            
-            <div class="flex items-center space-x-6">
-                <button class="text-gray-300 hover:text-white text-lg"><i class="fas fa-search"></i></button>
-                <button class="bg-brandRed text-white px-5 py-1.5 rounded-sm text-sm font-semibold tracking-wide hover:bg-red-700 transition">Sign In</button>
-            </div>
-        </nav>
-    </header>
+      <div class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[.04] p-1 md:flex">
+        <a href="#home" class="rounded-full px-4 py-2 text-sm font-semibold text-white">Home</a>
+        <a href="#movies" class="rounded-full px-4 py-2 text-sm font-semibold text-white/62 transition hover:bg-white/10 hover:text-white">Movies</a>
+        <a href="#schedule" class="rounded-full px-4 py-2 text-sm font-semibold text-white/62 transition hover:bg-white/10 hover:text-white">Showtimes</a>
+        <a href="#news" class="rounded-full px-4 py-2 text-sm font-semibold text-white/62 transition hover:bg-white/10 hover:text-white">News</a>
+      </div>
 
-    <main id="app-view-router" class="flex-grow">
-        
-        <div id="view-home" class="view-content block">
-            <div class="relative h-[70vh] md:h-[85vh] w-full bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(5,7,10,0.1), rgba(5,7,10,1)), url('home-bg.jpg');">
-                <div class="max-w-7xl mx-auto px-6 h-full flex flex-col justify-center relative">
-                    <span class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2">NOW SHOWING</span>
-                    <h1 class="text-5xl md:text-8xl font-extrabold tracking-tight mb-4 max-w-2xl uppercase">VENOM</h1>
-                    <div class="flex items-center space-x-4 mb-8 text-xs text-gray-400">
-                        <button class="bg-brandRed text-white px-6 py-3 font-bold tracking-wider hover:bg-red-700 transition uppercase text-xs">Book Now</button>
-                        <div>
-                            <p class="text-white font-semibold">JANUARY 29, 2026</p>
-                            <p class="text-gray-500 text-[10px]">IMAX 3D</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="hidden items-center gap-3 sm:flex">
+        <label class="relative">
+          <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45"></i>
+          <input id="searchInput" type="search" placeholder="Search movies" class="w-48 rounded-full border border-white/10 bg-white/[.06] py-2 pl-9 pr-3 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-ember/70 lg:w-64" />
+        </label>
+        <button class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font800 font-bold text-ink transition hover:bg-gold">
+          <i data-lucide="user-round" class="h-4 w-4"></i>
+          Sign In
+        </button>
+      </div>
 
-            <div class="max-w-7xl mx-auto px-6 py-12 space-y-24">
-                <section>
-                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-gray-900 pb-4 space-y-4 md:space-y-0">
-                        <div class="flex items-center space-x-3">
-                            <span class="w-1.5 h-1.5 bg-brandRed rounded-full"></span>
-                            <h2 class="text-sm font-bold tracking-widest uppercase text-gray-200">Opening This Week</h2>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10" id="movies-container"></div>
-                </section>
+      <button id="menuToggle" class="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[.04] md:hidden" aria-label="Open menu">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-white/10 px-4 py-4 md:hidden">
+      <div class="mb-4 grid gap-2">
+        <a href="#home" class="rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold">Home</a>
+        <a href="#movies" class="rounded-lg px-3 py-2 text-sm font-semibold text-white/72">Movies</a>
+        <a href="#schedule" class="rounded-lg px-3 py-2 text-sm font-semibold text-white/72">Showtimes</a>
+        <a href="#news" class="rounded-lg px-3 py-2 text-sm font-semibold text-white/72">News</a>
+      </div>
+      <label class="relative block">
+        <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45"></i>
+        <input id="mobileSearchInput" type="search" placeholder="Search movies" class="w-full rounded-lg border border-white/10 bg-white/[.06] py-3 pl-9 pr-3 text-sm text-white outline-none placeholder:text-white/35" />
+      </label>
+    </div>
+  </header>
 
-                <section>
-                    <div class="flex items-center space-x-3 mb-8 border-b border-gray-900 pb-4">
-                        <span class="w-1.5 h-1.5 bg-brandRed rounded-full"></span>
-                        <h2 class="text-sm font-bold tracking-widest uppercase text-gray-200">Coming Soon</h2>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10" id="coming-soon-container"></div>
-                </section>
-            </div>
+  <main id="home">
+    <section class="relative min-h-[660px] overflow-hidden">
+      <img id="heroImage" class="absolute inset-0 h-full w-full object-cover opacity-70" alt="" src="https://image.tmdb.org/t/p/original/8rpDcsfLJypbO6vREc0547VKqEv.jpg" />
+      <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/74 to-ink/18"></div>
+      <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent"></div>
+
+      <div class="relative mx-auto grid min-h-[660px] max-w-7xl items-end gap-10 px-4 pb-10 pt-16 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:pb-16">
+        <div class="max-w-2xl">
+          <div class="mb-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.22em] text-white/70">
+            <span class="rounded-full bg-ember px-3 py-1 text-white">Now Streaming</span>
+            <span id="heroGenre">Sci-Fi Action</span>
+            <span id="heroRating" class="text-gold">9.1 rating</span>
+          </div>
+          <h1 id="heroTitle" class="font-display text-5xl font-extrabold leading-[.92] tracking-normal sm:text-7xl lg:text-8xl">Dune: Part Two</h1>
+          <p id="heroDescription" class="mt-6 max-w-xl text-base leading-8 text-white/72 sm:text-lg">Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button id="watchHero" class="inline-flex items-center justify-center gap-2 rounded-lg bg-ember px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-glow transition hover:bg-red-500">
+              <i data-lucide="play" class="h-5 w-5 fill-white"></i>
+              Watch Trailer
+            </button>
+            <a href="#movies" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/14 bg-white/[.06] px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-white transition hover:bg-white/12">
+              <i data-lucide="sparkles" class="h-5 w-5"></i>
+              Explore Movies
+            </a>
+          </div>
         </div>
 
-        <div id="view-schedule" class="view-content hidden max-w-7xl mx-auto px-6 py-12">
-            <h2 class="text-3xl font-bold tracking-tight mb-2">CINEMA SCHEDULE</h2>
-            <p class="text-gray-400 text-sm mb-8">Daily showtimes and screen allocations.</p>
-            <div id="schedule-target" class="grid grid-cols-1 gap-4"></div>
+        <aside class="grid gap-4 rounded-xl border border-white/10 bg-ink/68 p-4 shadow-2xl backdrop-blur lg:ml-auto lg:w-[27rem]">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-lg font-bold">Tonight's Picks</h2>
+            <span class="rounded-full bg-mint/15 px-3 py-1 text-xs font-bold text-mint">Live</span>
+          </div>
+          <div id="heroQueue" class="grid gap-3"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div class="grid gap-3 rounded-xl border border-white/10 bg-white/[.04] p-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex items-center gap-3 rounded-lg bg-white/[.04] p-4">
+          <i data-lucide="clapperboard" class="h-7 w-7 text-ember"></i>
+          <div><p class="text-2xl font-extrabold">80+</p><p class="text-xs font-semibold uppercase tracking-widest text-white/45">Premium Titles</p></div>
         </div>
-
-        <div id="view-movies" class="view-content hidden max-w-7xl mx-auto px-6 py-12">
-            <h2 class="text-3xl font-bold tracking-tight mb-2">EXPLORE ALL MOVIES</h2>
-            <p class="text-gray-400 text-sm mb-8">Browse our full index filterable by genre and layout specifications.</p>
-            <div id="all-movies-target" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6"></div>
+        <div class="flex items-center gap-3 rounded-lg bg-white/[.04] p-4">
+          <i data-lucide="ticket" class="h-7 w-7 text-gold"></i>
+          <div><p class="text-2xl font-extrabold">24</p><p class="text-xs font-semibold uppercase tracking-widest text-white/45">Daily Showtimes</p></div>
         </div>
-
-        <div id="view-news" class="view-content hidden max-w-7xl mx-auto px-6 py-12">
-            <h2 class="text-3xl font-bold tracking-tight mb-2">LATEST CINEMATIC NEWS</h2>
-            <p class="text-gray-400 text-sm mb-8">Exclusive developer commentary, event journals, and media updates.</p>
-            <div id="news-target" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+        <div class="flex items-center gap-3 rounded-lg bg-white/[.04] p-4">
+          <i data-lucide="badge-check" class="h-7 w-7 text-mint"></i>
+          <div><p class="text-2xl font-extrabold">4K</p><p class="text-xs font-semibold uppercase tracking-widest text-white/45">Dolby Screening</p></div>
         </div>
+        <div class="flex items-center gap-3 rounded-lg bg-white/[.04] p-4">
+          <i data-lucide="heart" class="h-7 w-7 text-sky"></i>
+          <div><p id="watchlistCount" class="text-2xl font-extrabold">0</p><p class="text-xs font-semibold uppercase tracking-widest text-white/45">In Watchlist</p></div>
+        </div>
+      </div>
+    </section>
 
-    </main>
+    <section id="movies" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="mb-2 text-xs font-extrabold uppercase tracking-[.28em] text-ember">Curated Library</p>
+          <h2 class="font-display text-3xl font-extrabold sm:text-5xl">Featured Movies</h2>
+        </div>
+        <div id="genreFilters" class="flex gap-2 overflow-x-auto pb-2 hide-scrollbar"></div>
+      </div>
+      <div id="movieGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
 
-    <footer class="border-t border-gray-900 bg-darkBg mt-auto">
-        <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col items-center space-y-6">
-            <div class="flex items-center space-x-2">
-                <span class="tracking-widest text-2xl font-bold text-white">Cine</span>
-                <span class="text-xs text-gray-400 tracking-widest block uppercase border-l border-gray-600 pl-2">Pulse</span>
+    <section class="bg-white/[.035] py-14">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p class="mb-2 text-xs font-extrabold uppercase tracking-[.28em] text-gold">Continue Watching</p>
+            <h2 class="font-display text-3xl font-extrabold">Your Queue</h2>
+          </div>
+          <button id="clearWatchlist" class="rounded-lg border border-white/10 px-4 py-2 text-sm font-bold text-white/70 transition hover:bg-white/10 hover:text-white">Clear</button>
+        </div>
+        <div id="continueRow" class="flex gap-4 overflow-x-auto pb-3 hide-scrollbar"></div>
+      </div>
+    </section>
+
+    <section id="schedule" class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+      <div>
+        <p class="mb-2 text-xs font-extrabold uppercase tracking-[.28em] text-mint">Reserve Seats</p>
+        <h2 class="font-display text-3xl font-extrabold sm:text-5xl">Today's Showtimes</h2>
+        <p class="mt-4 max-w-md leading-7 text-white/62">Find a premium screen, pick a time, and settle into the best seat in the house.</p>
+        <div class="mt-6 rounded-xl border border-white/10 bg-panel p-5">
+          <p class="text-sm font-bold text-white/80">Next premiere starts in</p>
+          <div id="countdown" class="mt-3 grid grid-cols-4 gap-2 text-center"></div>
+        </div>
+      </div>
+      <div id="scheduleList" class="grid gap-4"></div>
+    </section>
+
+    <section id="news" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="mb-2 text-xs font-extrabold uppercase tracking-[.28em] text-sky">Magazine</p>
+          <h2 class="font-display text-3xl font-extrabold sm:text-5xl">Cinematic News</h2>
+        </div>
+        <a href="#home" class="inline-flex items-center gap-2 text-sm font-bold text-white/65 transition hover:text-white">
+          Back to top <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </a>
+      </div>
+      <div id="newsGrid" class="grid gap-5 md:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-black/25">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 text-sm text-white/52 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <p class="font-semibold">&copy; 2026 CinePulse. All rights reserved.</p>
+      <div class="flex flex-wrap gap-4 font-semibold">
+        <a class="hover:text-white" href="#movies">Movies</a>
+        <a class="hover:text-white" href="#schedule">Showtimes</a>
+        <a class="hover:text-white" href="#news">News</a>
+        <a class="hover:text-white" href="#home">Membership</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="movieModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/86 p-4 backdrop-blur-sm">
+    <div class="max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-xl border border-white/10 bg-panel shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 p-4">
+        <div>
+          <p id="modalMeta" class="text-xs font-bold uppercase tracking-[.22em] text-ember"></p>
+          <h3 id="modalTitle" class="font-display text-2xl font-extrabold"></h3>
+        </div>
+        <button id="closeModal" class="grid h-10 w-10 place-items-center rounded-lg bg-white/10 transition hover:bg-white/20" aria-label="Close">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-black">
+        <iframe id="trailerFrame" class="h-full w-full" title="Movie trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="grid gap-4 p-5 md:grid-cols-[1fr_auto] md:items-center">
+        <p id="modalDescription" class="leading-7 text-white/68"></p>
+        <button id="modalWatchlist" class="inline-flex items-center justify-center gap-2 rounded-lg bg-ember px-5 py-3 text-sm font-extrabold uppercase tracking-wide text-white">
+          <i data-lucide="plus" class="h-4 w-4"></i>
+          Watchlist
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const movies = [
+      {
+        id: 1,
+        title: "Dune: Part Two",
+        genre: "Sci-Fi",
+        rating: "9.1",
+        runtime: "166 min",
+        year: "2024",
+        image: "https://image.tmdb.org/t/p/w780/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+        backdrop: "https://image.tmdb.org/t/p/original/8rpDcsfLJypbO6vREc0547VKqEv.jpg",
+        trailer: "https://www.youtube.com/embed/Way9Dexny3w",
+        description: "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family."
+      },
+      {
+        id: 2,
+        title: "Oppenheimer",
+        genre: "Drama",
+        rating: "8.9",
+        runtime: "181 min",
+        year: "2023",
+        image: "https://image.tmdb.org/t/p/w780/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+        backdrop: "https://image.tmdb.org/t/p/original/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg",
+        trailer: "https://www.youtube.com/embed/uYPbbksJxIg",
+        description: "The story of J. Robert Oppenheimer and the race to build the atomic bomb that changed the world."
+      },
+      {
+        id: 3,
+        title: "Spider-Man: Across the Spider-Verse",
+        genre: "Animation",
+        rating: "8.8",
+        runtime: "140 min",
+        year: "2023",
+        image: "https://image.tmdb.org/t/p/w780/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+        backdrop: "https://image.tmdb.org/t/p/original/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg",
+        trailer: "https://www.youtube.com/embed/cqGjhVJWtEg",
+        description: "Miles Morales catapults across the Multiverse and meets a team of Spider-People protecting its existence."
+      },
+      {
+        id: 4,
+        title: "The Batman",
+        genre: "Action",
+        rating: "8.2",
+        runtime: "177 min",
+        year: "2022",
+        image: "https://image.tmdb.org/t/p/w780/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+        backdrop: "https://image.tmdb.org/t/p/original/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg",
+        trailer: "https://www.youtube.com/embed/mqqft2x_Aa4",
+        description: "Batman ventures into Gotham City's underworld when a sadistic killer leaves behind cryptic clues."
+      },
+      {
+        id: 5,
+        title: "John Wick: Chapter 4",
+        genre: "Action",
+        rating: "8.3",
+        runtime: "169 min",
+        year: "2023",
+        image: "https://image.tmdb.org/t/p/w780/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+        backdrop: "https://image.tmdb.org/t/p/original/i3OTGmLNOZIo4SRQLVfLjeWegB6.jpg",
+        trailer: "https://www.youtube.com/embed/qEVUtrk8_B4",
+        description: "John Wick uncovers a path to defeating the High Table, but powerful enemies stand in his way."
+      },
+      {
+        id: 6,
+        title: "Poor Things",
+        genre: "Fantasy",
+        rating: "8.0",
+        runtime: "142 min",
+        year: "2023",
+        image: "https://image.tmdb.org/t/p/w780/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
+        backdrop: "https://image.tmdb.org/t/p/original/bQS43HSLZzMjZkcHJz4fGc7fNdz.jpg",
+        trailer: "https://www.youtube.com/embed/RlbR5N6veqw",
+        description: "Bella Baxter is brought back to life and embarks on a dazzling journey of discovery and liberation."
+      },
+      {
+        id: 7,
+        title: "Top Gun: Maverick",
+        genre: "Adventure",
+        rating: "8.6",
+        runtime: "131 min",
+        year: "2022",
+        image: "https://image.tmdb.org/t/p/w780/62HCnUTziyWcpDaBO2i1DX17ljH.jpg",
+        backdrop: "https://image.tmdb.org/t/p/original/odJ4hx6g6vBt4lBWKFD1tI8WS4x.jpg",
+        trailer: "https://www.youtube.com/embed/giXco2jaZ_4",
+        description: "Maverick trains a detachment of elite graduates for a dangerous mission unlike anything they have faced."
+      },
+      {
+        id: 8,
+        title: "The Creator",
+        genre: "Sci-Fi",
+        rating: "7.1",
+        runtime: "134 min",
+        year: "2023",
+        image: "https://image.tmdb.org/t/p/w780/vBZ0qvaRxqEhZwl6LWmruJqWE8Z.jpg",
+        backdrop: "https://image.tmdb.org/t/p/original/iIvQnZyzgx9TkbrOgcXx0p7aLiq.jpg",
+        trailer: "https://www.youtube.com/embed/ex3C1-5Dhb8",
+        description: "A hardened ex-special forces agent is recruited to hunt down the architect of advanced AI."
+      }
+    ];
+
+    const news = [
+      ["Festival Lineup", "Inside the bold releases redefining premium cinema this month.", "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80"],
+      ["Director's Room", "How modern blockbuster sound design builds emotion before the first frame.", "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80"],
+      ["Screen Guide", "A practical guide to choosing Dolby, IMAX, laser, and luxury formats.", "https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?auto=format&fit=crop&w=1200&q=80"]
+    ];
+
+    const state = { genre: "All", query: "", hero: movies[0], selected: movies[0], watchlist: new Set([1, 3]) };
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => document.querySelectorAll(selector);
+
+    function movieCard(movie) {
+      const saved = state.watchlist.has(movie.id);
+      return `
+        <article class="group overflow-hidden rounded-xl border border-white/10 bg-panel transition hover:-translate-y-1 hover:border-ember/45 hover:shadow-glow">
+          <button class="poster-sheen relative block aspect-[2/3] w-full overflow-hidden text-left" data-action="details" data-id="${movie.id}">
+            <img class="h-full w-full object-cover transition duration-500 group-hover:scale-105" src="${movie.image}" alt="${movie.title} poster" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-xs font-extrabold backdrop-blur">${movie.rating}</span>
+            <span class="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-ink">${movie.genre}</span>
+          </button>
+          <div class="p-4">
+            <div class="mb-3 flex items-start justify-between gap-3">
+              <div>
+                <h3 class="line-clamp-2 font-display text-lg font-bold leading-tight">${movie.title}</h3>
+                <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-white/42">${movie.year} / ${movie.runtime}</p>
+              </div>
+              <button class="grid h-9 w-9 shrink-0 place-items-center rounded-lg ${saved ? "bg-ember text-white" : "bg-white/10 text-white/72"}" data-action="watchlist" data-id="${movie.id}" aria-label="Toggle watchlist">
+                <i data-lucide="${saved ? "check" : "plus"}" class="h-4 w-4"></i>
+              </button>
             </div>
-            <div class="flex space-x-8 text-xs font-medium tracking-wide text-gray-400">
-                <button data-nav="home" class="nav-link hover:text-white transition">Home</button>
-                <button data-nav="schedule" class="nav-link hover:text-white transition">Schedule</button>
-                <button data-nav="movies" class="nav-link hover:text-white transition">Movies</button>
-                <button data-nav="news" class="nav-link hover:text-white transition">News</button>
-            </div>
-            <p class="text-[11px] text-gray-600 tracking-wider">&copy; CinePulse all right reserved</p>
-        </div>
-    </footer>
+            <button class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide text-white/85 transition hover:bg-white/10" data-action="details" data-id="${movie.id}">
+              <i data-lucide="play" class="h-4 w-4"></i>
+              Trailer
+            </button>
+          </div>
+        </article>
+      `;
+    }
 
+    function queueItem(movie) {
+      return `
+        <button data-action="hero" data-id="${movie.id}" class="grid grid-cols-[4rem_1fr_auto] items-center gap-3 rounded-lg border border-white/10 bg-white/[.05] p-2 text-left transition hover:bg-white/10">
+          <img class="h-16 w-16 rounded-md object-cover" src="${movie.image}" alt="${movie.title} poster">
+          <span>
+            <span class="block font-bold">${movie.title}</span>
+            <span class="mt-1 block text-xs font-semibold uppercase tracking-widest text-white/42">${movie.genre} / ${movie.runtime}</span>
+          </span>
+          <i data-lucide="chevron-right" class="h-5 w-5 text-white/45"></i>
+        </button>
+      `;
+    }
+
+    function renderFilters() {
+      const genres = ["All", ...new Set(movies.map((movie) => movie.genre))];
+      $("#genreFilters").innerHTML = genres.map((genre) => `
+        <button data-genre="${genre}" class="shrink-0 rounded-full border px-4 py-2 text-sm font-bold transition ${state.genre === genre ? "border-ember bg-ember text-white" : "border-white/10 bg-white/[.04] text-white/68 hover:bg-white/10 hover:text-white"}">${genre}</button>
+      `).join("");
+    }
+
+    function renderMovies() {
+      const filtered = movies.filter((movie) => {
+        const genreMatch = state.genre === "All" || movie.genre === state.genre;
+        const queryMatch = movie.title.toLowerCase().includes(state.query.toLowerCase()) || movie.genre.toLowerCase().includes(state.query.toLowerCase());
+        return genreMatch && queryMatch;
+      });
+      $("#movieGrid").innerHTML = filtered.length
+        ? filtered.map(movieCard).join("")
+        : `<div class="col-span-full rounded-xl border border-white/10 bg-panel p-8 text-center text-white/62">No movies match your search.</div>`;
+      lucide.createIcons();
+    }
+
+    function renderHero(movie = state.hero) {
+      state.hero = movie;
+      $("#heroImage").src = movie.backdrop;
+      $("#heroTitle").textContent = movie.title;
+      $("#heroGenre").textContent = `${movie.genre} / ${movie.runtime}`;
+      $("#heroRating").textContent = `${movie.rating} rating`;
+      $("#heroDescription").textContent = movie.description;
+      $("#watchHero").dataset.id = movie.id;
+      $("#heroQueue").innerHTML = movies.slice(0, 4).map(queueItem).join("");
+      lucide.createIcons();
+    }
+
+    function renderWatchlist() {
+      const saved = movies.filter((movie) => state.watchlist.has(movie.id));
+      $("#watchlistCount").textContent = saved.length;
+      $("#continueRow").innerHTML = saved.length ? saved.map((movie) => `
+        <article class="w-72 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-panel">
+          <button class="relative block h-40 w-full text-left" data-action="details" data-id="${movie.id}">
+            <img class="h-full w-full object-cover" src="${movie.backdrop}" alt="${movie.title} backdrop">
+            <span class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></span>
+            <span class="absolute bottom-3 left-3 right-3 font-display text-xl font-bold">${movie.title}</span>
+          </button>
+          <div class="p-4">
+            <div class="mb-3 h-2 overflow-hidden rounded-full bg-white/10"><span class="block h-full rounded-full bg-ember" style="width:${42 + movie.id * 6}%"></span></div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-white/45">Resume watching</p>
+          </div>
+        </article>
+      `).join("") : `<div class="w-full rounded-xl border border-dashed border-white/14 p-8 text-center text-white/58">Your watchlist is empty. Add a movie from the featured library.</div>`;
+    }
+
+    function renderSchedule() {
+      const times = ["12:30", "15:45", "18:20", "21:10"];
+      $("#scheduleList").innerHTML = movies.slice(0, 5).map((movie, index) => `
+        <article class="rounded-xl border border-white/10 bg-panel p-4 sm:p-5">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-4">
+              <img class="h-20 w-16 rounded-lg object-cover" src="${movie.image}" alt="${movie.title} poster">
+              <div>
+                <h3 class="font-display text-xl font-bold">${movie.title}</h3>
+                <p class="mt-1 text-sm text-white/52">${movie.genre} / ${movie.runtime} / Screen ${index + 1}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${times.map((time) => `<button class="rounded-lg border border-white/10 bg-white/[.05] px-3 py-2 text-sm font-bold transition hover:border-mint/60 hover:bg-mint/15">${time}</button>`).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderNews() {
+      $("#newsGrid").innerHTML = news.map(([label, title, image]) => `
+        <article class="overflow-hidden rounded-xl border border-white/10 bg-panel transition hover:-translate-y-1 hover:border-sky/45">
+          <img class="h-52 w-full object-cover" src="${image}" alt="${label}" loading="lazy">
+          <div class="p-5">
+            <p class="mb-3 text-xs font-extrabold uppercase tracking-[.25em] text-sky">${label}</p>
+            <h3 class="font-display text-2xl font-bold leading-tight">${title}</h3>
+            <button class="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-white/70 transition hover:text-white">
+              Read story <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCountdown() {
+      const now = new Date();
+      const target = new Date(now);
+      target.setHours(21, 10, 0, 0);
+      if (target < now) target.setDate(target.getDate() + 1);
+      const total = target - now;
+      const values = [
+        ["Days", Math.floor(total / 86400000)],
+        ["Hours", Math.floor(total / 3600000) % 24],
+        ["Mins", Math.floor(total / 60000) % 60],
+        ["Secs", Math.floor(total / 1000) % 60]
+      ];
+      $("#countdown").innerHTML = values.map(([label, value]) => `
+        <div class="rounded-lg bg-white/[.06] p-3">
+          <p class="text-2xl font-extrabold">${String(value).padStart(2, "0")}</p>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-white/42">${label}</p>
+        </div>
+      `).join("");
+    }
+
+    function openModal(movie) {
+      state.selected = movie;
+      $("#modalMeta").textContent = `${movie.genre} / ${movie.year} / ${movie.rating} rating`;
+      $("#modalTitle").textContent = movie.title;
+      $("#modalDescription").textContent = movie.description;
+      $("#trailerFrame").src = movie.trailer + "?autoplay=1&rel=0";
+      $("#movieModal").classList.remove("hidden");
+      $("#movieModal").classList.add("flex");
+      updateModalWatchlist();
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      $("#movieModal").classList.add("hidden");
+      $("#movieModal").classList.remove("flex");
+      $("#trailerFrame").src = "";
+    }
+
+    function updateModalWatchlist() {
+      const saved = state.watchlist.has(state.selected.id);
+      $("#modalWatchlist").innerHTML = `<i data-lucide="${saved ? "check" : "plus"}" class="h-4 w-4"></i>${saved ? "Saved" : "Watchlist"}`;
+      lucide.createIcons();
+    }
+
+    function toggleWatchlist(id) {
+      state.watchlist.has(id) ? state.watchlist.delete(id) : state.watchlist.add(id);
+      renderMovies();
+      renderWatchlist();
+      updateModalWatchlist();
+    }
+
+    function boot() {
+      renderFilters();
+      renderHero();
+      renderMovies();
+      renderWatchlist();
+      renderSchedule();
+      renderNews();
+      renderCountdown();
+      setInterval(renderCountdown, 1000);
+      lucide.createIcons();
+    }
+
+    document.addEventListener("click", (event) => {
+      const actionButton = event.target.closest("[data-action]");
+      const genreButton = event.target.closest("[data-genre]");
+      if (genreButton) {
+        state.genre = genreButton.dataset.genre;
+        renderFilters();
+        renderMovies();
+      }
+      if (!actionButton) return;
+      const movie = movies.find((item) => item.id === Number(actionButton.dataset.id));
+      if (actionButton.dataset.action === "details" && movie) openModal(movie);
+      if (actionButton.dataset.action === "hero" && movie) renderHero(movie);
+      if (actionButton.dataset.action === "watchlist" && movie) toggleWatchlist(movie.id);
+    });
+
+    $("#watchHero").addEventListener("click", () => openModal(state.hero));
+    $("#closeModal").addEventListener("click", closeModal);
+    $("#movieModal").addEventListener("click", (event) => { if (event.target.id === "movieModal") closeModal(); });
+    $("#modalWatchlist").addEventListener("click", () => toggleWatchlist(state.selected.id));
+    $("#clearWatchlist").addEventListener("click", () => { state.watchlist.clear(); renderMovies(); renderWatchlist(); });
+    $("#menuToggle").addEventListener("click", () => $("#mobileMenu").classList.toggle("hidden"));
+    $$("#mobileMenu a").forEach((link) => link.addEventListener("click", () => $("#mobileMenu").classList.add("hidden")));
+    [$("#searchInput"), $("#mobileSearchInput")].forEach((input) => {
+      input.addEventListener("input", (event) => {
+        state.query = event.target.value;
+        $("#searchInput").value = state.query;
+        $("#mobileSearchInput").value = state.query;
+        renderMovies();
+      });
+    });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+    boot();
+  </script>
 </body>
 </html>
